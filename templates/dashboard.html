@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · OS Simulator{% endblock %}
+{% block content %}
+<div class="stats">
+  <div class="stat"><span class="muted">Registered users</span><b id="s-users">–</b></div>
+  <div class="stat"><span class="muted">Total simulations</span><b id="s-total">–</b></div>
+  <div class="stat"><span class="muted">My simulations</span><b id="s-mine">–</b></div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-p="cpu">CPU Scheduling</button>
+  <button class="tab" data-p="mem">Memory Management</button>
+  <button class="tab" data-p="disk">Disk Scheduling</button>
+  <button class="tab" data-p="hist">History</button>
+</div>
+
+<!-- CPU -->
+<section id="cpu" class="panel active card">
+  <h3>Process Management &amp; CPU Scheduling</h3>
+  <div class="row">
+    <label>Algorithm
+      <select id="cpu-algo">
+        <option value="fcfs">FCFS</option><option value="sjf">SJF (non-preemptive)</option>
+        <option value="rr">Round Robin</option><option value="priority">Priority (lower = higher)</option>
+      </select></label>
+    <label>Time quantum (RR)<input id="cpu-q" type="number" value="2" min="1"></label>
+    <button class="btn alt" id="cpu-add">+ Add process</button>
+  </div>
+  <table id="cpu-table">
+    <thead><tr><th>PID</th><th>Arrival</th><th>Burst</th><th>Priority</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="row" style="margin-top:12px">
+    <button class="btn" id="cpu-run">Run simulation</button>
+    <button class="btn alt" id="cpu-cmp">Compare all</button>
+    <button class="btn alt" id="cpu-sample">Load sample</button>
+  </div>
+  <div class="err" id="cpu-err"></div>
+  <div id="cpu-out"></div>
+</section>
+
+<!-- Memory -->
+<section id="mem" class="panel card">
+  <h3>Memory Management</h3>
+  <div class="row">
+    <label>Algorithm
+      <select id="mem-algo"><option value="first">First Fit</option><option value="best">Best Fit</option><option value="worst">Worst Fit</option></select></label>
+    <label>Memory blocks (KB, comma separated)<input id="mem-blocks" value="100,500,200,300,600"></label>
+    <label>Process sizes (KB)<input id="mem-procs" value="212,417,112,426"></label>
+    <label>Deallocate after (e.g. P1,P3)<input id="mem-rel" placeholder="optional"></label>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn" id="mem-run">Allocate</button>
+    <button class="btn alt" id="mem-cmp">Compare all</button>
+  </div>
+  <div class="err" id="mem-err"></div>
+  <div id="mem-out"></div>
+</section>
+
+<!-- Disk -->
+<section id="disk" class="panel card">
+  <h3>Disk Scheduling</h3>
+  <div class="row">
+    <label>Algorithm
+      <select id="disk-algo"><option value="fcfs">FCFS</option><option value="sstf">SSTF</option><option value="scan">SCAN</option></select></label>
+    <label>Request queue<input id="disk-reqs" value="98,183,37,122,14,124,65,67"></label>
+    <label>Head position<input id="disk-head" type="number" value="53" min="0"></label>
+    <label>Max cylinder<input id="disk-max" type="number" value="199" min="1"></label>
+    <label>SCAN direction
+      <select id="disk-dir"><option value="up">Towards higher</option><option value="down">Towards lower</option></select></label>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn" id="disk-run">Run simulation</button>
+    <button class="btn alt" id="disk-cmp">Compare all</button>
+  </div>
+  <div class="err" id="disk-err"></div>
+  <div id="disk-out"></div>
+</section>
+
+<!-- History -->
+<section id="hist" class="panel card">
+  <h3>My recent simulations</h3>
+  <table id="hist-table">
+    <thead><tr><th>#</th><th>Module</th><th>Algorithm</th><th>Summary</th><th>Time (UTC)</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='animation.js') }}"></script>
+<script src="{{ url_for('static', filename='fx.js') }}"></script>
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+{% endblock %}
